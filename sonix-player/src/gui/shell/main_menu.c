@@ -32,5 +32,9 @@ void main_menu_init(gui_config_t *cfg) {
 		{"settings", &icon_menu_settings, &settings_screen},
 	};
 
-	gridpage_build(main_menu_screen, cfg, entries, (int)(sizeof(entries) / sizeof(entries[0])), 2, 3, false);
+	lv_obj_t *grid =
+		gridpage_build(main_menu_screen, cfg, entries, (int)(sizeof(entries) / sizeof(entries[0])), 2, 3, false);
+	// In the Artwork tile style Music, the first tile, takes the top of the
+	// page and the others share the rows under it.
+	gridpage_set_art_layout(grid, GRID_ART_HERO);
 }

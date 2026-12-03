@@ -48,6 +48,8 @@ extern lv_font_t font_ui_24_bold;
 extern lv_font_t font_ui_26;
 extern lv_font_t font_ui_28;
 extern lv_font_t font_ui_32;
+// The captions of the Artwork tiles too long for the 36 (gridpage.c).
+extern lv_font_t font_ui_30_bold;
 // The A and B letters on the Gearboy buttons, nothing else: on a 110 pixel
 // circle the regular weight is lost.
 extern lv_font_t font_ui_36_bold;

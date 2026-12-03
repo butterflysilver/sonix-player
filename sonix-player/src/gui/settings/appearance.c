@@ -8,6 +8,7 @@
 #include "src/gui/nowplaying/player.h"
 #include "src/gui/settings/bootlogopage.h"
 #include "src/gui/shell/corners.h"
+#include "src/gui/shell/gridpage.h"
 #include "src/gui/shell/settingsrow.h"
 #include "src/gui/shell/switcher.h"
 #include "src/gui/shell/theme.h"
@@ -54,6 +55,23 @@ static void rounded_corners_cb(lv_event_t *e) {
 static void dynamic_tint_cb(lv_event_t *e) {
 	(void)e;
 	theme_set_dynamic_tint(lv_obj_has_state(tint_toggle, LV_STATE_CHECKED));
+}
+
+// Classic tiles or Artwork: every tiled page is laid out again at once.
+static lv_obj_t *tile_style_pill[2];
+
+static void refresh_tile_style_pills(void) {
+	bool art = gridpage_artwork();
+	settingsrow_pill_active(tile_style_pill[0], !art);
+	settingsrow_pill_active(tile_style_pill[1], art);
+}
+
+static void tile_style_cb(lv_event_t *e) {
+	if (switcher_back_drag_active()) {
+		return;
+	}
+	gridpage_set_artwork((int)(intptr_t)lv_event_get_user_data(e) != 0);
+	refresh_tile_style_pills();
 }
 
 static void refresh_text_size_pills(void) {
@@ -317,6 +335,19 @@ void appearance_init(gui_config_t *cfg) {
 	// the accent unless one of the user's own is chosen.
 	settingsrow_add(container, "bootlogo", NULL, switch_screen_cb, bootlogopage_screen);
 
+	// The tiles of the main menu and the section pages: an icon on a card, or
+	// a picture with the caption over it (gridpage.c).
+	lv_obj_t *tile_style_pills;
+	settingsrow_pills(container, "appearance_tiles", &tile_style_pills);
+	tile_style_pill[0] = settingsrow_pill(tile_style_pills, "appearance_tiles_classic", 0, tile_style_cb);
+	tile_style_pill[1] = settingsrow_pill(tile_style_pills, "appearance_tiles_artwork", 1, tile_style_cb);
+	lv_obj_t *tiles_note = lv_label_create(container);
+	lv_label_set_long_mode(tiles_note, LV_LABEL_LONG_WRAP);
+	lv_obj_set_width(tiles_note, lv_pct(100));
+	lv_obj_add_style(tiles_note, &theme_style_text_dim, 0);
+	lv_obj_set_style_text_font(tiles_note, &font_ui_22, 0);
+	lv_label_set_text(tiles_note, tr("appearance_tiles_note"));
+
 	// How big the small text on every page is: the secondary lines, notes,
 	// clocks and counters. See fonts.c for which sizes grow and by how much.
 	lv_obj_t *text_size_pills;
@@ -356,7 +387,9 @@ void appearance_init(gui_config_t *cfg) {
 	refresh_clock_buttons();
 	refresh_accent_buttons();
 	refresh_text_size_pills();
+	refresh_tile_style_pills();
 	theme_register_refresh(refresh_buttons);
+	theme_register_refresh(refresh_tile_style_pills);
 	theme_register_refresh(refresh_text_size_pills);
 	theme_register_refresh(refresh_clock_buttons);
 	theme_register_refresh(refresh_accent_buttons);

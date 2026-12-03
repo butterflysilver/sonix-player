@@ -273,7 +273,7 @@ assets/R3PII/                           (and assets/R1/, the same shape)
 │           ├── fonts/               default.otf, bold.otf, then japanese, korean, thai and arabic .otf, each with a -bold;
 │           │                        ebook/ holds Bookerly for the EPUB reader
 │           └── gui/                 some of the .png assets the UI loads at runtime (Flappy Bird, the remap pictures,
-│                                    the donation QR codes) - the rest are inside the binary.
+│                                    the donation QR codes, tiles/ for the Artwork tiles) - the rest are inside the binary.
 └── module_driver/                   the open-source modules and the changed load scripts
 ```
 
@@ -445,6 +445,7 @@ build needs no Python at all. Re-run the script only when its input changes.
 | `src/system/device/tzrules.c` | the system's tzdata (`/usr/share/zoneinfo`) | `tools/tz_rules.py` |
 | `ZAP_POINTS` in `src/system/device/chargescreen.c` | `assets/icons/zap-device-off.svg` | `tools/charge_zap.py` prints the table, to paste in |
 | `src/system/input/jpdict_data.c`, `jpdict_data.h` | the default dictionary of `lv_ime_jp_lite.c` | `tools/gen_jpdict.py` |
+| `sonix-packer/assets/*/usr/resource/sonix/gui/tiles/*.png` | the drawings in the script itself | `tools/tile_art.py` |
 
 ```bash
 pip install cairosvg pillow

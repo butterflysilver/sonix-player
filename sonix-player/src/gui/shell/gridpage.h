@@ -26,6 +26,23 @@ typedef struct {
 	void (*action)(void);
 } grid_entry_t;
 
+// How a grid lays its tiles out in the Artwork tile style (Settings >
+// Appearance > Tiles). The Classic style ignores it and keeps the grid.
+typedef enum {
+	GRID_ART_SQUARES, // two pictures to a row, the classic grid's size
+	GRID_ART_HERO,	  // the first tile across the screen, then two to a row
+	GRID_ART_BANNERS, // one picture across the screen per row, three in view
+} grid_art_layout_t;
+
+// The tile style, Classic (icon on a card) or Artwork (a picture per tile,
+// with its caption drawn over it). Setting it lays every grid out again.
+bool gridpage_artwork(void);
+void gridpage_set_artwork(bool on);
+
+// Which layout `grid` takes in the Artwork style. Call before or after the
+// entries are set; it lays the grid out again if needed.
+void gridpage_set_art_layout(lv_obj_t *grid, grid_art_layout_t layout);
+
 // Fills `screen` with a `columns` x `rows` grid of tiles sized from the config.
 // The grid is also a surface the player can be dragged in from, including from
 // the tiles themselves.

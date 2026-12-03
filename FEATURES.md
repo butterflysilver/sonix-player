@@ -189,6 +189,16 @@ This is everything Sonix Player can do today, on both the **R1** and the **R3 Pr
   > Pictures must be JPEG (not progressive), portrait, and no larger than 480x720 on the R3 Pro II or 480x800 on the R1.
 - **Boot logo** - the default one follows your theme and accent colour, or pick your own picture.
   > Put JPEG or PNG pictures in the `Bootlogo` folder. They are cropped to fill the screen.
+- **Artwork tiles** - Settings > Appearance > Tiles > Artwork swaps the icon cards for big pictures, a black cat on coloured blobs for every tile, with the name drawn over it in your language. Music fills the top of the main menu, and the Music page shows one wide picture per row.
+  > Use your own pictures: put PNG or JPEG files in a `Tiles` folder at the root of the card, named after the tile. They are shrunk to fit the tile, keeping their shape; transparent PNGs look best. The names:
+  > - main menu: `music`, `streaming`, `wireless`, `audiobooks`, `more`, `settings`
+  > - Music: `music_all_tracks`, `albums`, `artists`, `music_album_artists`, `music_genres`, `music_year`, `favourites`, `music_most_played`, `playlists`, `music_browse`
+  > - Streaming: `tidal`, `qobuz`, `radio`, `podcasts`
+  > - Wireless: `wi_fi`, `bluetooth`, `airplay`, `transfer`, `sonixlink`, `dlna`
+  > - More: `dac`, `gearboy`, `books`, `file_explorer`, `flappy_bird`, `metronome`
+  > - Audiobooks: `audiobook_library`, `audiobook_series`, `audiobook_authors`, `audiobook_continue`
+  >
+  > So `Tiles/music.png` replaces the Music picture. A tile with no picture of yours keeps the built-in one.
 
 ## Power and battery
 

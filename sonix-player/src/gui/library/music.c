@@ -358,6 +358,8 @@ void music_init(gui_config_t *cfg) {
 	lv_obj_t *grid = gridpage_build(music_screen, cfg, NULL, 0, 2, 3, true);
 	tile_grid = grid;
 	gridpage_set_scrolling(grid);
+	// In the Artwork tile style, one wide picture to a row.
+	gridpage_set_art_layout(grid, GRID_ART_BANNERS);
 	music_rebuild_tiles();
 
 	// The pull from the bottom edge that opens the album carousel. It goes on
