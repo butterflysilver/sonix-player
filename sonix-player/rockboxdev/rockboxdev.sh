@@ -282,7 +282,7 @@ buildtool() {
         cflags="$cflags -fcommon"
     elif [ "$tool" == "glib" ]; then
         if version_lt "$version" "2.47.5"; then
-            run_cmd "$logfile" $SED -i -e 's/m4_copy/m4_copy_force/g' "$cfg_dir/m4macros/glib-gettext.m4"
+            run_cmd "$logfile" $SED -i -e 's/m4_copy\b/m4_copy_force/g' "$cfg_dir/m4macros/glib-gettext.m4"
             run_cmd "$logfile" $SED -i 's/tests//' "$cfg_dir/gio/Makefile.am"
             run_cmd "$logfile" autoreconf -fiv "$cfg_dir"
             config_opt="$config_opt --disable-gtk-doc"
