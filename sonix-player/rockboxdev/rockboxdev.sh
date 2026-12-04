@@ -364,18 +364,26 @@ build_hiby_toolchain() {
     extract "linux-$linux_ver"
     extract "glibc-$glibc_ver"
 
-    # Apply patches
+    # Apply patches. A restarted run finds the sources already extracted and
+    # patched, so a patch that reverses cleanly is skipped instead of failing.
+    apply_patch() {
+        if patch -p1 -R -s -f --dry-run < "$1" >/dev/null 2>&1; then
+            echo "ROCKBOXDEV: patch $(basename "$1") already applied"
+        else
+            patch -p1 < "$1"
+        fi
+    }
     for p in $binutils_patches; do
         echo "ROCKBOXDEV: applying binutils patch $p"
-        (cd "$builddir/binutils-$binutils_ver" && patch -p1 < "$patch_dir/$p") || exit
+        (cd "$builddir/binutils-$binutils_ver" && apply_patch "$patch_dir/$p") || exit
     done
     for p in $glibc_patches; do
         echo "ROCKBOXDEV: applying glibc patch $p"
-        (cd "$builddir/glibc-$glibc_ver" && patch -p1 < "$patch_dir/$p") || exit
+        (cd "$builddir/glibc-$glibc_ver" && apply_patch "$patch_dir/$p") || exit
     done
     for p in $linux_patches; do
         echo "ROCKBOXDEV: applying linux patch $p"
-        (cd "$builddir/linux-$linux_ver" && patch -p1 < "$patch_dir/$p") || exit
+        (cd "$builddir/linux-$linux_ver" && apply_patch "$patch_dir/$p") || exit
     done
 
     # 1. Binutils
