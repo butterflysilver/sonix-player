@@ -43,6 +43,11 @@ void gridpage_set_artwork(bool on);
 // entries are set; it lays the grid out again if needed.
 void gridpage_set_art_layout(lv_obj_t *grid, grid_art_layout_t layout);
 
+// Keeps the bottom `px` pixels of the page clear of tiles, in both styles,
+// for a page that puts something small under its grid: the main menu's
+// Settings word. The tiles are sized to the room that is left.
+void gridpage_set_bottom_inset(lv_obj_t *grid, int px);
+
 // Fills `screen` with a `columns` x `rows` grid of tiles sized from the config.
 // The grid is also a surface the player can be dragged in from, including from
 // the tiles themselves.

@@ -202,7 +202,7 @@ This is everything Sonix Player can do today, on both the **R1** and the **R3 Pr
   > - Audiobooks: `audiobook_library`, `audiobook_series`, `audiobook_authors`, `audiobook_continue`
   >
   > So `Tiles/music.png` replaces the Music picture. A tile with no picture of yours keeps the built-in one.
-- **A shorter main menu** - for a player set up for a child, or anyone who wants fewer buttons: a `menu.txt` file in the card's `Tiles` folder lists the tiles the main menu shows, one name per line, in order. Any tile of the main menu or of the More page can be named, so a game can sit on the first page.
+- **A shorter main menu** - for a player set up for a child, or anyone who wants fewer buttons: a `menu.txt` file in the card's `Tiles` folder lists the tiles the main menu shows, one name per line, in order. Any tile of the main menu or of the More page can be named, so a game can sit on the first page. On a short menu Settings is not a tile unless the list names it: it is a small dim word under the tiles that opens only when held for about a second, out of a small finger's way.
   > Example, five tiles instead of six with Flappy Bird up front:
   > ```
   > music

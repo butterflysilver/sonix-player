@@ -11,16 +11,20 @@
 #include "src/gui/gearboy/gearboypage.h"
 #include "src/gui/library/audiobooks.h"
 #include "src/gui/library/filespage.h"
+#include "src/gui/fonts/fonts.h"
 #include "src/gui/shell/gridpage.h"
 #include "src/gui/shell/gui.h"
 #include "src/gui/shell/icons.h"
 #include "src/gui/shell/morepage.h"
+#include "src/gui/shell/theme.h"
+#include "src/gui/shell/toast.h"
 #include "src/gui/library/music.h"
 #include "src/gui/settings/settings.h"
 #include "src/gui/streaming/streaming.h"
 #include "src/gui/wireless/wireless.h"
 #include "src/gui/shell/switcher.h"
 #include "src/system/core/config.h"
+#include "src/system/core/lang.h"
 
 #include "lvgl/lvgl.h"
 
@@ -45,9 +49,14 @@ lv_obj_t *main_menu_screen;
 //
 // Any tile of the main menu or of the More page can be named. Music, when it
 // is listed, goes first, since the Artwork style gives the first tile the top
-// of the page. Settings is always there, last if it was left out: the firmware
-// update and everything else a grown-up needs is behind it. Unknown tags are
-// skipped, and a list with nothing usable in it is the full menu.
+// of the page. Unknown tags are skipped, and a list with nothing usable in it
+// is the full menu.
+//
+// Settings is always reachable, but on a short menu it is not a tile unless
+// the list names it: a short menu is usually a child's, and the firmware
+// update and everything else a grown-up needs should not sit under a tile a
+// small finger lands on. Instead it is a small dim word under the grid that
+// opens only when held for about a second; a tap on it just says so.
 // ---------------------------------------------------------------------------
 
 #ifndef SONIX_MENU_DEFAULT
@@ -110,7 +119,8 @@ static bool card_menu(const gui_config_t *cfg, char *out, size_t size) {
 }
 
 // Fills `entries` from a list of tags; returns how many, 0 for "the full menu".
-static int chosen_entries(const char *list, grid_entry_t *entries, int max) {
+// `settings_listed` says whether the list named Settings itself.
+static int chosen_entries(const char *list, grid_entry_t *entries, int max, bool *settings_listed) {
 	char buf[512];
 	snprintf(buf, sizeof(buf), "%s", list ? list : "");
 
@@ -158,13 +168,52 @@ static int chosen_entries(const char *list, grid_entry_t *entries, int max) {
 		count++;
 		has_settings = has_settings || strcmp(e->label, "settings") == 0;
 	}
-	if (count == 0) {
-		return 0;
-	}
-	if (!has_settings) {
-		entries[count++] = *known_entry("settings");
-	}
+	*settings_listed = has_settings;
 	return count;
+}
+
+// ---------------------------------------------------------------------------
+// Settings for the grown-ups
+// ---------------------------------------------------------------------------
+
+// The strip under the grid the word lives in.
+#define SETTINGS_WORD_HEIGHT 36
+// LVGL sends LONG_PRESSED after its long-press time (400 ms by default) and
+// LONG_PRESSED_REPEAT every 100 ms after that: six repeats is about a second.
+#define SETTINGS_WORD_HOLD_REPEATS 6
+
+static int settings_word_held;
+
+static void settings_word_cb(lv_event_t *e) {
+	switch (lv_event_get_code(e)) {
+	case LV_EVENT_PRESSED:
+		settings_word_held = 0;
+		break;
+	case LV_EVENT_LONG_PRESSED_REPEAT:
+		if (++settings_word_held == SETTINGS_WORD_HOLD_REPEATS) {
+			switch_screen(settings_screen);
+		}
+		break;
+	case LV_EVENT_SHORT_CLICKED:
+		toast_plain("Hold to open Settings");
+		break;
+	default:
+		break;
+	}
+}
+
+// A small dim "Settings" under the grid, opened by holding it. The grid gives
+// up the strip the word sits in, so the tiles never run under it.
+static void settings_word(lv_obj_t *grid) {
+	gridpage_set_bottom_inset(grid, SETTINGS_WORD_HEIGHT);
+	lv_obj_t *word = lv_label_create(main_menu_screen);
+	lv_label_set_text(word, tr("settings"));
+	lv_obj_add_style(word, &theme_style_text_dim, 0);
+	lv_obj_set_style_text_font(word, &font_ui_14, 0);
+	lv_obj_align(word, LV_ALIGN_BOTTOM_MID, 0, -(SETTINGS_WORD_HEIGHT / 2 - 7));
+	lv_obj_set_clickable(word, true);
+	lv_obj_set_ext_click_area(word, 14);
+	lv_obj_add_event_cb(word, settings_word_cb, LV_EVENT_ALL, NULL);
 }
 
 void main_menu_init(gui_config_t *cfg) {
@@ -191,10 +240,12 @@ void main_menu_init(gui_config_t *cfg) {
 	}
 
 	grid_entry_t chosen[MENU_MAX];
-	int count = chosen_entries(config_get("ui", "menu", SONIX_MENU_DEFAULT), chosen, MENU_MAX);
+	bool settings_listed = false;
+	int count = chosen_entries(config_get("ui", "menu", SONIX_MENU_DEFAULT), chosen, MENU_MAX, &settings_listed);
 	const grid_entry_t *entries = count ? chosen : full;
 	if (!count) {
 		count = (int)(sizeof(full) / sizeof(full[0]));
+		settings_listed = true; // the full menu has its tile
 	}
 
 	// Two columns by three rows whatever the count, so a tile is the size it
@@ -206,4 +257,7 @@ void main_menu_init(gui_config_t *cfg) {
 	// In the Artwork tile style Music, the first tile, takes the top of the
 	// page and the others share the rows under it.
 	gridpage_set_art_layout(grid, GRID_ART_HERO);
+	if (!settings_listed) {
+		settings_word(grid);
+	}
 }

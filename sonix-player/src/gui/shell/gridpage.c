@@ -146,6 +146,7 @@ typedef struct {
 	int count, columns, rows;
 	bool clear_corner_buttons;
 	bool scrolls; // the page asked for gridpage_set_scrolling()
+	int bottom_inset; // pixels under the grid kept clear of tiles
 	grid_art_layout_t layout;
 	tile_art_t *art;   // one per entry once the pictures are in
 	bool art_pending;  // laid out in Artwork, pictures not yet decoded
@@ -482,7 +483,7 @@ static void lay_out(grid_rec_t *rec) {
 
 	int top = rec->clear_corner_buttons ? settingsrow_content_top(cfg) : cfg->top_bar_height;
 	int usable_w = cfg->screen_width - (2 * cfg->padding);
-	int usable_h = (cfg->screen_height - top) - (2 * cfg->padding);
+	int usable_h = (cfg->screen_height - top) - (2 * cfg->padding) - rec->bottom_inset;
 	int columns = rec->columns, rows = rec->rows;
 
 	int tile_w = (usable_w - (columns - 1) * GRID_GAP) / columns;
@@ -613,6 +614,17 @@ void gridpage_set_art_layout(lv_obj_t *grid, grid_art_layout_t layout) {
 	if (gridpage_artwork() && rec->cfg) {
 		lay_out(rec);
 	}
+}
+
+void gridpage_set_bottom_inset(lv_obj_t *grid, int px) {
+	grid_rec_t *rec = rec_find(grid, true);
+	if (!rec || !rec->cfg || px < 0 || rec->bottom_inset == px) {
+		return;
+	}
+	rec->bottom_inset = px;
+	int top = rec->clear_corner_buttons ? settingsrow_content_top(rec->cfg) : rec->cfg->top_bar_height;
+	lv_obj_set_size(grid, lv_pct(100), rec->cfg->screen_height - top - px);
+	lay_out(rec);
 }
 
 void gridpage_set_tile(lv_obj_t *grid, int index, const lv_image_dsc_t *icon, const char *label) {
