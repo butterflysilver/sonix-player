@@ -47,8 +47,9 @@ portrait, at most 480 x 800, named `01.jpg`, `02.jpg`... in `Screensaver/`.
 
 The **Read Along** tile (`read_along` in `Tiles/menu.txt`) is the old
 "book and tape" set: tap a book on the shelf, the story plays and the pages
-turn themselves. A tap on the right of the page turns early, on the left turns
-back, in the middle pauses. Swipe in from the left edge to leave.
+turn themselves. Three big buttons under the page, sized for small hands: back
+a page, play/pause, on a page (the story jumps with a turn). A tap on the
+picture pauses and resumes. Swipe in from the left edge to leave.
 
 Each book is one folder on the card:
 

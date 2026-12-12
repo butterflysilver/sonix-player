@@ -237,7 +237,16 @@ void readalong_open(void) { switch_screen(readalong_shelf_screen); }
 // ---------------------------------------------------------------------------
 
 static lv_obj_t *page_image, *page_busy, *counter, *bar, *big_glyph, *end_label;
+static lv_obj_t *play_icon; // the picture on the big middle button: play or pause
 static int page_box; // the page is square, the screen's width across
+
+// The band under the square page holds three buttons a small child can hit:
+// back a page, play/pause, on a page. Sizes are for the 480-wide panel and
+// shrink with it.
+#define BUTTON_HEIGHT 180
+#define BUTTON_GAP 15
+#define BUTTON_EDGE 20 // keeps the left button off the back-swipe edge
+#define ICON_SCALE 512 // the 42/48 px icons drawn at twice their size
 
 static char book_path[600];
 static char story_file[700];
@@ -383,9 +392,11 @@ static void show_page(int page) {
 
 static void glyph_refresh(void) {
 	audio_status_t st = audio_get_status();
-	bool paused = started && !ended && st != AUDIO_STATUS_PLAYING;
+	bool playing = started && !ended && st == AUDIO_STATUS_PLAYING;
+	bool paused = started && !ended && !playing;
 	lv_obj_set_hidden(big_glyph, !paused);
 	lv_obj_set_hidden(end_label, !ended);
+	lv_image_set_src(play_icon, playing ? &icon_pause_large : &icon_play_large);
 }
 
 // Where the story is, as a page: the last page whose second has passed.
@@ -449,33 +460,73 @@ static void turn_to(int page) {
 	}
 }
 
+// Play or pause: the big middle button, and a tap anywhere on the picture.
+static void play_pause(void) {
+	audio_status_t st = audio_get_status();
+	if (!started || ended || st == AUDIO_STATUS_STOPPED) {
+		// Not yet started, finished, or stopped from outside (the control
+		// centre, a track that failed): the story starts again at this page.
+		start_story(page_start[shown] > 0 ? page_start[shown] : 0);
+	} else if (st == AUDIO_STATUS_PLAYING) {
+		audio_pause();
+	} else {
+		audio_resume();
+	}
+	glyph_refresh();
+}
+
 static void tap_cb(lv_event_t *e) {
+	(void)e;
 	if (switcher_back_drag_active()) {
 		return;
 	}
-	lv_indev_t *indev = lv_event_get_indev(e);
-	lv_point_t p = {0, 0};
-	if (indev) {
-		lv_indev_get_point(indev, &p);
-	}
-	int third = (int)g_cfg->screen_width / 3;
-	if (p.x < third) {
-		turn_to(shown - 1);
-	} else if (p.x >= 2 * third) {
-		turn_to(shown + 1);
-	} else {
-		audio_status_t st = audio_get_status();
-		if (!started || ended || st == AUDIO_STATUS_STOPPED) {
-			// Not yet started, finished, or stopped from outside (the control
-			// centre, a track that failed): the story starts again at this page.
-			start_story(page_start[shown] > 0 ? page_start[shown] : 0);
-		} else if (st == AUDIO_STATUS_PLAYING) {
-			audio_pause();
-		} else {
-			audio_resume();
-		}
-	}
+	play_pause();
+}
+
+static void play_button_cb(lv_event_t *e) {
+	(void)e;
+	play_pause();
+}
+
+static void prev_page_cb(lv_event_t *e) {
+	(void)e;
+	turn_to(shown - 1);
 	glyph_refresh();
+}
+
+static void next_page_cb(lv_event_t *e) {
+	(void)e;
+	turn_to(shown + 1);
+	glyph_refresh();
+}
+
+// One big rounded button in the band under the page, with a doubled icon.
+static lv_obj_t *big_button(lv_obj_t *parent, int x, int w, int h, const lv_image_dsc_t *icon,
+							bool accent, lv_event_cb_t cb, lv_obj_t **icon_out) {
+	lv_obj_t *btn = lv_btn_create(parent);
+	lv_obj_set_size(btn, w, h);
+	lv_obj_set_pos(btn, x, 0);
+	lv_obj_add_style(btn, accent ? &theme_style_accent_bg : &theme_style_card, 0);
+	if (accent) {
+		lv_obj_set_style_bg_opa(btn, LV_OPA_60, LV_STATE_PRESSED); // the blue stays, dimmer
+	} else {
+		lv_obj_add_style(btn, &theme_style_card_pressed, LV_STATE_PRESSED);
+	}
+	lv_obj_set_style_radius(btn, 28, 0);
+	lv_obj_set_style_border_width(btn, 0, 0);
+	lv_obj_set_style_shadow_width(btn, 0, 0);
+	lv_obj_set_style_pad_all(btn, 0, 0);
+	lv_obj_add_event_cb(btn, cb, LV_EVENT_CLICKED, NULL);
+	lv_obj_t *img = lv_image_create(btn);
+	lv_image_set_src(img, icon);
+	lv_obj_add_style(img, &theme_style_icon, 0);
+	lv_image_set_scale(img, ICON_SCALE);
+	lv_obj_center(img);
+	lv_obj_set_event_bubble(img, true);
+	if (icon_out) {
+		*icon_out = img;
+	}
+	return btn;
 }
 
 // pages.txt: "page seconds" per line, in any order; blank and '#' lines skipped.
@@ -611,8 +662,8 @@ void readalong_init(gui_config_t *cfg) {
 	lv_obj_add_event_cb(readalong_shelf_screen, shelf_unloaded_cb, LV_EVENT_SCREEN_UNLOADED, NULL);
 	switcher_attach_back_gesture(readalong_shelf_screen);
 
-	// The reader: the page across the top, the counter and the bar under it,
-	// the whole thing one tap surface.
+	// The reader: the square page across the top (a tap on it pauses and
+	// resumes), then the counter, the three big buttons and the bar.
 	lv_obj_add_style(readalong_screen, &theme_style_screen, 0);
 	page_box = (int)cfg->screen_width;
 	int page_top = cfg->top_bar_height;
@@ -637,13 +688,34 @@ void readalong_init(gui_config_t *cfg) {
 	lv_obj_align(page_busy, LV_ALIGN_TOP_MID, 0, page_box / 2 - 24);
 	lv_obj_set_hidden(page_busy, true);
 
-	int below = (int)cfg->screen_height - page_top - page_box; // what is left under the page
+	// The band under the page: counter, then the three buttons, then the bar.
+	int below = (int)cfg->screen_height - page_top - page_box;
 	counter = lv_label_create(area);
 	lv_label_set_text(counter, "");
 	lv_obj_add_style(counter, &theme_style_text_dim, 0);
 	lv_obj_set_style_text_font(counter, &font_ui_22, 0);
-	lv_obj_align(counter, LV_ALIGN_TOP_MID, 0, page_box + below / 2 - 14);
+	lv_obj_align(counter, LV_ALIGN_TOP_MID, 0, page_box + 6);
 	lv_obj_set_event_bubble(counter, true);
+
+	int btn_h = below - 36 - 6 - cfg->padding * 2; // under the counter, above the bar
+	if (btn_h > BUTTON_HEIGHT) {
+		btn_h = BUTTON_HEIGHT;
+	}
+	int inner = (int)cfg->screen_width - 2 * BUTTON_EDGE - 2 * BUTTON_GAP;
+	int side_w = inner * 3 / 10; // back and on
+	int mid_w = inner - 2 * side_w; // play, the widest
+	lv_obj_t *row = lv_obj_create(area);
+	lv_obj_remove_style_all(row);
+	lv_obj_set_size(row, cfg->screen_width, btn_h);
+	lv_obj_align(row, LV_ALIGN_TOP_LEFT, 0, page_box + 36);
+	lv_obj_set_scrollable(row, false);
+	lv_obj_set_clickable(row, false);
+	int x = BUTTON_EDGE;
+	big_button(row, x, side_w, btn_h, &icon_skip_back_large, false, prev_page_cb, NULL);
+	x += side_w + BUTTON_GAP;
+	big_button(row, x, mid_w, btn_h, &icon_play_large, true, play_button_cb, &play_icon);
+	x += mid_w + BUTTON_GAP;
+	big_button(row, x, side_w, btn_h, &icon_skip_forward_large, false, next_page_cb, NULL);
 
 	bar = lv_bar_create(area);
 	lv_obj_set_size(bar, width, 6);
@@ -670,7 +742,13 @@ void readalong_init(gui_config_t *cfg) {
 	lv_label_set_text(end_label, tr("readalong_the_end"));
 	lv_obj_add_style(end_label, &theme_style_text, 0);
 	lv_obj_set_style_text_font(end_label, &font_ui_30_bold, 0);
-	lv_obj_align(end_label, LV_ALIGN_TOP_MID, 0, page_box + below / 2 - 60);
+	// Over the lower part of the picture, on a dark plate so it reads on any page.
+	lv_obj_set_style_bg_color(end_label, lv_color_black(), 0);
+	lv_obj_set_style_bg_opa(end_label, LV_OPA_70, 0);
+	lv_obj_set_style_radius(end_label, 16, 0);
+	lv_obj_set_style_pad_hor(end_label, 28, 0);
+	lv_obj_set_style_pad_ver(end_label, 14, 0);
+	lv_obj_align(end_label, LV_ALIGN_TOP_MID, 0, page_box - 100);
 	lv_obj_set_event_bubble(end_label, true);
 	lv_obj_set_hidden(end_label, true);
 
