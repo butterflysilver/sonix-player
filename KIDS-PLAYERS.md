@@ -44,17 +44,20 @@ Change a tile's picture: put `Tiles/<tile name>.png` (or `.jpg`) on the card.
         libgmp-dev libmpfr-dev libmpc-dev gtk-doc-tools autopoint gettext
     cd sonix-player && make target -j2      # first run builds the toolchain: long
     cp sonix_player sonix_launch ../sonix-packer/
-    # put HiBy's stock r1.upt (v2.0) in sonix-packer/ as well, then:
+    # put HiBy's stock R1 firmware (v2.0 r1.upt, from HiBy's support page) in
+    # sonix-packer/ under the name r1_original.upt, then:
     cd ../sonix-packer && ./sonix_firmware_packer.sh
 
-The result is a new `r1.upt`. Keep the stock `r1.upt` somewhere safe: it is the
-way back.
+The result is `sonix-packer/r1.upt`. Keep the stock file somewhere safe: it is
+the way back.
 
 ## Flash a player
 
-1. Charge it. Copy `r1.upt` to the root of the card, card into the player.
-2. Stock HiBy firmware: System settings > Firmware update > via SD card.
-   Already on Sonix: Settings > System > Update firmware from SD.
+1. Charge it above 30%. Copy `r1.upt` to the root of the card, card into the
+   player. Only ever `r1.upt` on an R1: the update does not check the model.
+2. A new player on HiBy's own firmware: use its firmware update from the
+   microSD card. Already on Sonix: Settings > System > Update firmware >
+   From SD card. It says "Upgrading...", then "Succeeded", and restarts.
 3. After it restarts: Settings > Appearance > Tiles > Artwork, then
    Settings > Appearance > Boot logo > pick their name, then
    Settings > Screen > Screensaver > pictures.
