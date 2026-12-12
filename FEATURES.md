@@ -149,7 +149,7 @@ This is everything Sonix Player can do today, on both the **R1** and the **R3 Pr
 
 ## Read Along
 
-> A book is a folder in `ReadAlong`: `pages/01.jpg, 02.jpg...` (the pages, at most 480 pixels across), `story.mp3` (the recording), `pages.txt` (one line per page: the page number and the second of the recording it begins at) and an optional `cover.jpg`. `sonix-player/tools/readalong_book.py` makes one from a scanned PDF.
+> A book is a folder in `ReadAlong`: `pages/01.jpg, 02.jpg...` (the pages, at most 480 pixels across), `story.mp3` (the recording), `pages.txt` (one line per page: the page number and the second of the recording it begins at) and an optional `cover.jpg`. `sonix-player/tools/ra_book.py` makes one from a scanned PDF and its recording, page times included (`ra_align.py`: faster-whisper word times plus the tape's page-turn bells); `ra_batch.py` does a list of them.
 
 - The "book and tape" sets for a child who does not read yet: the story plays and the pages turn themselves at the seconds in `pages.txt`.
 - Three big buttons under the square page, for small hands: back a page, play/pause, on a page (the story jumps with a turn), and a wide Back row under them. A tap on the picture pauses and resumes. Leaving stops the story.

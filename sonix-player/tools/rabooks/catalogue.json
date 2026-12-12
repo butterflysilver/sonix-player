@@ -1,0 +1,524 @@
+{
+ "_note": "pdf stem in OneDrive/Archive-2025 -> shelf title, Yoto card ids (first = preferred, others = alternates to try), story page range in the PDF, cover page",
+ "abcs": {
+  "title": "ABC's",
+  "cards": [
+   "ectbp"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "acharliebrownchrismas2": {
+  "title": "A Charlie Brown Christmas",
+  "cards": [
+   "emzod"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "aliceinwonderland": {
+  "title": "Alice in Wonderland",
+  "cards": [
+   "7oOzm"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "annandandy": {
+  "title": "Raggedy Ann and Andy",
+  "cards": [
+   "h1KAr"
+  ],
+  "first": 4,
+  "last": 19,
+  "cover": 1,
+  "note": "no recording: card h1KAr holds a Bluey episode"
+ },
+ "aristocats": {
+  "title": "The Aristocats",
+  "cards": [
+   "0Il2p"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "babesintoyland": {
+  "title": "Babes in Toyland",
+  "cards": [
+   "ivdxJ"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "babyanimals": {
+  "title": "Baby Animals",
+  "cards": [
+   "5EUb1"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "bambi": {
+  "title": "Bambi",
+  "cards": [
+   "hOlgo"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "brerrabbit": {
+  "title": "Brer Rabbit",
+  "cards": [
+   "goBep"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "charlieallstars": {
+  "title": "Charlie Brown's All-Stars",
+  "cards": [
+   "s8br6"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "cinderella": {
+  "title": "Cinderella",
+  "cards": [
+   "8e8a6"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "colorsandshapes": {
+  "title": "Colors and Shapes",
+  "cards": [
+   "iKvu3"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "countingfun": {
+  "title": "Counting Fun",
+  "cards": [
+   "4Uskz"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "dumbo": {
+  "title": "Dumbo",
+  "cards": [
+   "apjR5"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "frostythesnowman": {
+  "title": "Frosty the Snowman",
+  "cards": [
+   "8en14"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "garfield": {
+  "title": "Garfield on the Town",
+  "cards": [
+   "dPoq4"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "gummibears": {
+  "title": "Gummi Bears",
+  "cards": [
+   "cvSEN"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "hesyourdogcharliebrown": {
+  "title": "He's Your Dog, Charlie Brown",
+  "cards": [
+   "8KrUV"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "jinglebells": {
+  "title": "Jingle Bells",
+  "cards": [
+   "c4ymU"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "junglebook": {
+  "title": "The Jungle Book",
+  "cards": [
+   "h7fVe",
+   "a0PPI"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "lasyandthetramp": {
+  "title": "Lady and the Tramp",
+  "cards": [
+   "g2XNS"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "lemonmeringue": {
+  "title": "Lemon Meringue",
+  "cards": [
+   "4zV2b"
+  ],
+  "first": 4,
+  "last": 19,
+  "cover": 1,
+  "note": "recording stops halfway (214 s); not built"
+ },
+ "manners": {
+  "title": "Manners",
+  "cards": [
+   "fObTN"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "marypoppins": {
+  "title": "Mary Poppins",
+  "cards": [
+   "2NBcp"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "merrychristmasmomanddad": {
+  "title": "Merry Christmas, Mom and Dad",
+  "cards": [
+   "2Pak4"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "micketandbeanstalk": {
+  "title": "Mickey and the Beanstalk",
+  "cards": [
+   "hsB1z"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "mickeysxmascarol": {
+  "title": "Mickey's Christmas Carol",
+  "cards": [
+   "fG5xh"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "mothergoose": {
+  "title": "Mother Goose",
+  "cards": [
+   "4zDMh"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "oliverandcompany": {
+  "title": "Oliver and Company",
+  "cards": [
+   "3oTGC"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "peopleatwork": {
+  "title": "People at Work",
+  "cards": [
+   "iSLIc"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "petedragon": {
+  "title": "Pete's Dragon",
+  "cards": [
+   "9Irvt"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "peterandthewolf": {
+  "title": "Peter and the Wolf",
+  "cards": [
+   "8y7lG"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "peterpan": {
+  "title": "Peter Pan",
+  "cards": [
+   "jehed"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "pinocchio": {
+  "title": "Pinocchio",
+  "cards": [
+   "4V69g"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "popeye": {
+  "title": "Popeye",
+  "cards": [
+   "2zSFV"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "rainbowbright": {
+  "title": "Rainbow Brite Saves Spring",
+  "cards": [
+   "g2HoM"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "rescuers": {
+  "title": "The Rescuers",
+  "cards": [
+   "ekCXJ"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "robinhood": {
+  "title": "Robin Hood",
+  "cards": [
+   "1zenS"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "rudolphtherednosedreindeer": {
+  "title": "Rudolph the Red-Nosed Reindeer",
+  "cards": [
+   "fF9ik"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "safteyfirst": {
+  "title": "Safety First",
+  "cards": [
+   "20Raf"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "sleepingbeuaty": {
+  "title": "Sleeping Beauty",
+  "cards": [
+   "a3MHG",
+   "cpqte"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1,
+  "note": "card cpqte is a different telling of the story (3 of 24 pages matched); a3MHG follows the book"
+ },
+ "smallworld": {
+  "title": "It's a Small World",
+  "cards": [
+   "40int"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "snoopycomehome": {
+  "title": "Snoopy, Come Home",
+  "cards": [
+   "9DEhO"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "snowwhite": {
+  "title": "Snow White",
+  "cards": [
+   "aMcci"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "strawberryshortcakes": {
+  "title": "Strawberry Shortcake's School Days",
+  "cards": [
+   "iZT0q"
+  ],
+  "first": 4,
+  "last": 19,
+  "cover": 1,
+  "note": "recording stops halfway (147 s); not built"
+ },
+ "tellingtime": {
+  "title": "Telling Time",
+  "cards": [
+   "byY1Y"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "thefoxandhound": {
+  "title": "The Fox and the Hound",
+  "cards": [
+   "9uPkV"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "thenightbeforechristmas": {
+  "title": "The Night Before Christmas",
+  "cards": [
+   "cZD0K"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "theseasons": {
+  "title": "The Seasons",
+  "cards": [
+   "iJrzc"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "thingsthatgo": {
+  "title": "Things That Go",
+  "cards": [
+   "iltKd"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "threepigs": {
+  "title": "The Three Little Pigs",
+  "cards": [
+   "dJ7tZ",
+   "67Qmo"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1,
+  "note": "card 67Qmo holds a Bluey episode; dJ7tZ abridges the middle of the story (8 pages timed by their neighbours)"
+ },
+ "twelevedaysofxmascorrect": {
+  "title": "The Twelve Days of Christmas",
+  "cards": [
+   "6kLFK"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "winnieandthehoneytree": {
+  "title": "Winnie the Pooh and the Honey Tree",
+  "cards": [
+   "hCUuq"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "winnieblusteryday": {
+  "title": "Winnie the Pooh and the Blustery Day",
+  "cards": [
+   "aNMRw"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "winniepoohandtigertoo": {
+  "title": "Winnie the Pooh and Tigger Too",
+  "cards": [
+   "cPY31"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "wizofoz": {
+  "title": "The Wizard of Oz",
+  "cards": [
+   "4HDco"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ },
+ "yourinlovecharliebrown": {
+  "title": "You're in Love, Charlie Brown",
+  "cards": [
+   "1eDZA"
+  ],
+  "first": 3,
+  "last": 26,
+  "cover": 1
+ }
+}

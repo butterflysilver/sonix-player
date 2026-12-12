@@ -60,26 +60,50 @@ Each book is one folder on the card:
         pages.txt          "page second" per line, e.g. "2 35.4": page 2
                            starts 35.4 seconds into the recording
 
-Make one from a scanned book (a PDF) and its recording:
+Make one from a scanned book (a PDF) and its recording, timings included:
 
-    pip install pymupdf pillow
-    python3 sonix-player/tools/readalong_book.py --name "101 Dalmatians" \
-        --pdf 101dalmatians.pdf --first 3 --last 26 --cover 1 \
-        --audio story.mp3 --times pages.txt --out kits/Miles
+    pip install pymupdf pillow faster-whisper rapidfuzz numpy
+    # ffmpeg must be on the PATH
+    python3 sonix-player/tools/ra_book.py --name "Peter Pan" \
+        --pdf peterpan.pdf --audio peterpan.aac --kit kits/Miles
 
-`--first`/`--last` are the PDF pages of story page 1 and the last story page
-(the PDF viewer's numbers; the Disney read-alongs have the cover on page 1 and
-the story on pages 3 to 26). Write `pages.txt` by playing the recording and
-noting the seconds at each bell, then the seconds where the words of a page
-with no bell begin (the left-hand pages of a spread). `readalong_chimes.py`
-lists bell candidates from a WAV of the recording
-(`ffmpeg -i story.mp3 -ac 1 -ar 22050 story.wav`) to save the listening.
+That writes `kits/Miles/ReadAlong/Peter Pan/` complete. `--first`/`--last`
+default to PDF pages 3 and 26 and `--cover` to 1, which fits the 28-page
+Disney read-alongs (cover on page 1, story on pages 3 to 26, publisher's
+advert on 27); the 20-page American Greetings books (Strawberry Shortcake,
+Lemon Meringue) take `--first 4 --last 19`. The page times come from
+`ra_align.py`, which `ra_book.py` runs for you: it transcribes the recording
+with faster-whisper (word times), reads each page's words out of the PDF, and
+finds the page-turn bells by matching the bell the narrator demonstrates in
+the intro ("...like this") against the whole recording. A Disney tape rings
+once per spread, so twelve bells belong to the even pages; the odd pages, and
+any book whose bells do not fit that pattern, are timed by where their words
+are heard. A page with no words starts when the page before it has been read.
+Beside the recording it leaves `align.txt`: one line per page with the second
+chosen, how (bell, words, after the previous page), the match score and the
+words heard, so a doubtful page is easy to check and `pages.txt` easy to fix
+by hand (then run `readalong_book.py` as below to rebuild the folder).
+
+To do many at once, `ra_batch.py urls.txt` reads lines of
+`<pdf stem> <tab> <card id> <tab> <audio url>`, downloads each recording, runs
+`ra_book.py` with the title and page range from `rabooks/catalogue.json`, and
+appends a one-line verdict per book to `batch.log`.
+
+The hand route still works: `readalong_book.py --name ... --pdf ... --first 3
+--last 26 --cover 1 --audio story.mp3 --times pages.txt --out kits/Miles`,
+with `pages.txt` written by listening ("page second" per line).
 Without `pages.txt` the pages turn by hand only. Copy the `ReadAlong` folder
 onto the card.
 
 The recordings of the kids' books are their Yoto cards: the Yoto app (or the
-Yoto MCP's card content) gives each chapter's audio file. 101 Dalmatians is
-the 13-minute "Dalmations" track, with the bell demonstration at 10 s.
+Yoto MCP's card content) gives each chapter's audio file (a signed link good
+for seven days). 101 Dalmatians is the 13-minute "Dalmations" track, with the
+bell demonstration at 10 s. Three scans have no usable recording: the card
+labelled "Raggedy Ann and Andy" holds a Bluey episode, and the Strawberry
+Shortcake and Lemon Meringue cards stop halfway through their stories (one
+side of the tape), so those stay off the shelf until a full recording turns
+up. `acharliebrownchrismas.pdf` is a second scan of the same book as
+`acharliebrownchrismas2.pdf` and is skipped.
 
 ## Change the buttons later
 
