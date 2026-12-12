@@ -243,10 +243,14 @@ static int page_box; // the page is square, the screen's width across
 // The band under the square page holds three buttons a small child can hit:
 // back a page, play/pause, on a page. Sizes are for the 480-wide panel and
 // shrink with it.
-#define BUTTON_HEIGHT 180
+#define BUTTON_HEIGHT 136
 #define BUTTON_GAP 15
 #define BUTTON_EDGE 20 // keeps the left button off the back-swipe edge
 #define ICON_SCALE 512 // the 42/48 px icons drawn at twice their size
+// Under them a wide Back row: the top-left chevron, big enough for a child.
+#define BACK_HEIGHT 64
+#define ROW_GAP 10
+#define BAR_PAD 12
 
 static char book_path[600];
 static char story_file[700];
@@ -500,6 +504,12 @@ static void next_page_cb(lv_event_t *e) {
 	glyph_refresh();
 }
 
+// The wide Back row does what the chevron in the corner does.
+static void back_row_cb(lv_event_t *e) {
+	(void)e;
+	back_btn_cb(NULL);
+}
+
 // One big rounded button in the band under the page, with a doubled icon.
 static lv_obj_t *big_button(lv_obj_t *parent, int x, int w, int h, const lv_image_dsc_t *icon,
 							bool accent, lv_event_cb_t cb, lv_obj_t **icon_out) {
@@ -694,10 +704,11 @@ void readalong_init(gui_config_t *cfg) {
 	lv_label_set_text(counter, "");
 	lv_obj_add_style(counter, &theme_style_text_dim, 0);
 	lv_obj_set_style_text_font(counter, &font_ui_22, 0);
-	lv_obj_align(counter, LV_ALIGN_TOP_MID, 0, page_box + 6);
+	lv_obj_align(counter, LV_ALIGN_TOP_MID, 0, page_box + 2);
 	lv_obj_set_event_bubble(counter, true);
 
-	int btn_h = below - 36 - 6 - cfg->padding * 2; // under the counter, above the bar
+	// Under the counter: the page row, the Back row, the bar.
+	int btn_h = below - 30 - ROW_GAP - BACK_HEIGHT - 8 - 6 - BAR_PAD;
 	if (btn_h > BUTTON_HEIGHT) {
 		btn_h = BUTTON_HEIGHT;
 	}
@@ -707,7 +718,7 @@ void readalong_init(gui_config_t *cfg) {
 	lv_obj_t *row = lv_obj_create(area);
 	lv_obj_remove_style_all(row);
 	lv_obj_set_size(row, cfg->screen_width, btn_h);
-	lv_obj_align(row, LV_ALIGN_TOP_LEFT, 0, page_box + 36);
+	lv_obj_align(row, LV_ALIGN_TOP_LEFT, 0, page_box + 30);
 	lv_obj_set_scrollable(row, false);
 	lv_obj_set_clickable(row, false);
 	int x = BUTTON_EDGE;
@@ -716,6 +727,29 @@ void readalong_init(gui_config_t *cfg) {
 	big_button(row, x, mid_w, btn_h, &icon_play_large, true, play_button_cb, &play_icon);
 	x += mid_w + BUTTON_GAP;
 	big_button(row, x, side_w, btn_h, &icon_skip_forward_large, false, next_page_cb, NULL);
+
+	lv_obj_t *back = lv_btn_create(area);
+	lv_obj_set_size(back, cfg->screen_width - 2 * BUTTON_EDGE, BACK_HEIGHT);
+	lv_obj_set_pos(back, BUTTON_EDGE, page_box + 30 + btn_h + ROW_GAP);
+	lv_obj_add_style(back, &theme_style_card, 0);
+	lv_obj_add_style(back, &theme_style_card_pressed, LV_STATE_PRESSED);
+	lv_obj_set_style_radius(back, 20, 0);
+	lv_obj_set_style_border_width(back, 0, 0);
+	lv_obj_set_style_shadow_width(back, 0, 0);
+	lv_obj_set_style_pad_all(back, 0, 0);
+	lv_obj_set_style_pad_column(back, 10, 0);
+	lv_obj_set_flex_flow(back, LV_FLEX_FLOW_ROW);
+	lv_obj_set_flex_align(back, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+	lv_obj_add_event_cb(back, back_row_cb, LV_EVENT_CLICKED, NULL);
+	lv_obj_t *back_icon = lv_image_create(back);
+	lv_image_set_src(back_icon, &icon_chevron_left);
+	lv_obj_add_style(back_icon, &theme_style_icon, 0);
+	lv_obj_set_event_bubble(back_icon, true);
+	lv_obj_t *back_label = lv_label_create(back);
+	lv_label_set_text(back_label, tr("readalong_back"));
+	lv_obj_add_style(back_label, &theme_style_text, 0);
+	lv_obj_set_style_text_font(back_label, &font_ui_22, 0);
+	lv_obj_set_event_bubble(back_label, true);
 
 	bar = lv_bar_create(area);
 	lv_obj_set_size(bar, width, 6);
@@ -726,7 +760,7 @@ void readalong_init(gui_config_t *cfg) {
 	lv_obj_set_style_radius(bar, 3, LV_PART_MAIN);
 	lv_obj_add_style(bar, &theme_style_accent_bg, LV_PART_INDICATOR);
 	lv_obj_set_style_radius(bar, 3, LV_PART_INDICATOR);
-	lv_obj_align(bar, LV_ALIGN_BOTTOM_MID, 0, -cfg->padding * 2);
+	lv_obj_align(bar, LV_ALIGN_BOTTOM_MID, 0, -BAR_PAD);
 	lv_obj_set_event_bubble(bar, true);
 
 	big_glyph = lv_image_create(area);

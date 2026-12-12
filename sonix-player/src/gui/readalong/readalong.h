@@ -23,8 +23,8 @@
 // The shelf lists the folders; the reader shows a page, plays the story and
 // turns the page at its second. Three big buttons under the square page, for
 // small hands: back a page, play/pause, on a page (the story jumps with a
-// turn). A tap on the picture itself pauses and resumes. Leaving the page
-// stops the story.
+// turn), and a wide Back row under them. A tap on the picture itself pauses
+// and resumes. Leaving the page stops the story.
 
 extern lv_obj_t *readalong_shelf_screen;
 extern lv_obj_t *readalong_screen;
