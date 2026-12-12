@@ -16,6 +16,13 @@ What lands in --out, to copy onto the root of the card:
   Screensaver/NN.jpg    each --slideshow photo, fitted to the panel portrait
                         and saved as a baseline JPEG, the only kind the
                         screensaver reads
+  Tiles/menu.txt        with --menu: the tiles of the main menu, fewer than
+                        the usual six, e.g. --menu music,audiobooks,books,
+                        flappy_bird (Settings is always added)
+
+Without --photo the boot logo carries the built-in cat instead and the Music
+tile keeps its built-in picture, so a kit can be made from a name alone and
+the photo added later by running this again.
 
 Then on the player: Settings > Appearance > Tiles > Artwork, the boot logo,
 and Settings > Screen > Screensaver > pictures. Music and audiobooks are
@@ -34,6 +41,10 @@ except ImportError:
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOLD_FONT = os.path.join(REPO_ROOT, "assets", "fonts", "bold.otf")
+
+BUILTIN_CAT = os.path.join(
+    os.path.dirname(REPO_ROOT), "sonix-packer", "assets", "R1", "usr", "resource", "sonix", "gui", "tiles", "music.png"
+)
 
 PANELS = {"R1": (480, 800), "R3PII": (480, 720)}
 
@@ -93,10 +104,17 @@ def boot_logo(photo, name, panel, out_path):
     w, h = panel
     img = Image.new("RGB", (w, h), CREAM)
     d = ImageDraw.Draw(img, "RGBA")
-    blob(d, (30, h * 0.16, w - 30, h * 0.16 + 360), ORANGE_PALE + (255,))
-    blob(d, (10, h * 0.16 + 30, w - 50, h * 0.16 + 380), ORANGE + (255,))
-    pic = round_photo(photo, 280)
-    img.paste(pic, ((w - pic.width) // 2, int(h * 0.16) + 50), pic)
+    if photo:
+        blob(d, (30, h * 0.16, w - 30, h * 0.16 + 360), ORANGE_PALE + (255,))
+        blob(d, (10, h * 0.16 + 30, w - 50, h * 0.16 + 380), ORANGE + (255,))
+    if photo:
+        pic = round_photo(photo, 280)
+        img.paste(pic, ((w - pic.width) // 2, int(h * 0.16) + 50), pic)
+    else:
+        # No photo yet: the built-in Music cat, which already sits on blobs.
+        cat = Image.open(BUILTIN_CAT).convert("RGBA")
+        cat = ImageOps.contain(cat, (w - 60, 330), Image.LANCZOS)
+        img.paste(cat, ((w - cat.width) // 2, int(h * 0.16) + 30), cat)
 
     text = f"Hi {name}!"
     size = 72
@@ -137,7 +155,8 @@ def slideshow(paths, panel, out_dir):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--name", required=True)
-    ap.add_argument("--photo", required=True, help="the owner's photo, for the tile and the boot logo")
+    ap.add_argument("--photo", help="the owner's photo, for the tile and the boot logo")
+    ap.add_argument("--menu", help="main menu tiles, comma separated, written to Tiles/menu.txt")
     ap.add_argument("--slideshow", nargs="*", default=[], help="photos (or globs) for the screensaver")
     ap.add_argument("--out", required=True)
     ap.add_argument("--model", choices=sorted(PANELS), default="R1")
@@ -147,7 +166,12 @@ def main():
     for sub in ("Tiles", "Bootlogo", "Screensaver"):
         os.makedirs(os.path.join(args.out, sub), exist_ok=True)
 
-    music_tile(args.photo, os.path.join(args.out, "Tiles", "music.png"))
+    if args.photo:
+        music_tile(args.photo, os.path.join(args.out, "Tiles", "music.png"))
+    if args.menu:
+        tags = [t.strip() for t in args.menu.split(",") if t.strip()]
+        with open(os.path.join(args.out, "Tiles", "menu.txt"), "w") as f:
+            f.write("\n".join(tags) + "\n")
     safe = "".join(c for c in args.name if c.isalnum() or c in " -_").strip() or "logo"
     boot_logo(args.photo, args.name, panel, os.path.join(args.out, "Bootlogo", f"{safe}.png"))
 

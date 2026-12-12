@@ -199,6 +199,15 @@ This is everything Sonix Player can do today, on both the **R1** and the **R3 Pr
   > - Audiobooks: `audiobook_library`, `audiobook_series`, `audiobook_authors`, `audiobook_continue`
   >
   > So `Tiles/music.png` replaces the Music picture. A tile with no picture of yours keeps the built-in one.
+- **A shorter main menu** - for a player set up for a child, or anyone who wants fewer buttons: a `menu.txt` file in the card's `Tiles` folder lists the tiles the main menu shows, one name per line, in order. Any tile of the main menu or of the More page can be named, so a game can sit on the first page.
+  > Example, five tiles instead of six with Flappy Bird up front:
+  > ```
+  > music
+  > audiobooks
+  > books
+  > flappy_bird
+  > ```
+  > Settings is always added at the end. The list is read when the player starts and remembered, so it stays when the card is out. A file holding only the word `full` puts the six tiles back. `tools/card_kit.py --menu music,audiobooks,books,flappy_bird` writes the file for you.
 
 ## Power and battery
 
