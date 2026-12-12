@@ -38,6 +38,7 @@
 #include "src/gui/gearboy/gearboypage.h"
 #include "src/gui/gearboy/gearboysettings.h"
 #include "src/gui/flappybird/flappybird.h"
+#include "src/gui/readalong/readalong.h"
 #include "src/gui/gearboy/gearboyplay.h"
 #include "src/gui/shell/lowbattery.h"
 #include "src/gui/shell/main_menu.h"
@@ -640,6 +641,8 @@ void gui_init(gui_config_t *cfg) {
 	gearboypage_screen = lv_obj_create(NULL);
 	gearboyplay_screen = lv_obj_create(NULL);
 	flappybird_screen = lv_obj_create(NULL);
+	readalong_shelf_screen = lv_obj_create(NULL);
+	readalong_screen = lv_obj_create(NULL);
 	metronomepage_screen = lv_obj_create(NULL);
 
 	// Persistent topbar that stays above every screen.
@@ -695,6 +698,7 @@ void gui_init(gui_config_t *cfg) {
 	ebookmarkspage_init(cfg);
 	ebooksettings_init(cfg); // likewise: the other corner button opens this
 	ebookpage_init(cfg);
+	readalong_init(cfg); // the Read Along shelf and reader
 	morepage_init(cfg);
 	textview_init(cfg);	 // before filespage: a text file tapped there opens here
 	imageview_init(cfg); // likewise, for a picture

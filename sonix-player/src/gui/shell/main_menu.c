@@ -19,6 +19,7 @@
 #include "src/gui/shell/theme.h"
 #include "src/gui/shell/toast.h"
 #include "src/gui/library/music.h"
+#include "src/gui/readalong/readalong.h"
 #include "src/gui/settings/settings.h"
 #include "src/gui/streaming/streaming.h"
 #include "src/gui/wireless/wireless.h"
@@ -82,6 +83,7 @@ static const grid_entry_t *known_entry(const char *tag) {
 		{"books", &icon_menu_books, NULL, ebookpage_open},
 		{"file_explorer", &icon_menu_file_explorer, NULL, filespage_open},
 		{"flappy_bird", &icon_menu_flappy_bird, NULL, flappybird_open},
+		{"read_along", &icon_menu_books, NULL, readalong_open},
 		{"metronome", &icon_menu_metronome, &metronomepage_screen, NULL},
 	};
 	for (size_t i = 0; i < sizeof(known) / sizeof(known[0]); i++) {

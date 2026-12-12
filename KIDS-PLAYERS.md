@@ -17,6 +17,7 @@ microSD card, in three folders made by `sonix-player/tools/card_kit.py`:
 | `Bootlogo/<Name> Library.png` | Their Momo's Library card as a start-up picture |
 | `Screensaver/NN.jpg`     | Family pictures slideshow                      |
 | `Music/`, `Audiobooks/`, `Ebook/`, `Games/GB` | Their music, stories, picture books, Game Boy games |
+| `ReadAlong/<Book>/`     | Read-along picture books (see below)           |
 
 The pictures only show in the **Artwork** tile style: Settings > Appearance >
 Tiles > Artwork. Without it the menu is plain icons on cards.
@@ -42,11 +43,48 @@ Python, `pip install pillow pillow-heif` and run `card_kit.py` again with
 `--slideshow` pointing at them, or just convert them to baseline JPEG,
 portrait, at most 480 x 800, named `01.jpg`, `02.jpg`... in `Screensaver/`.
 
+## Read-along books
+
+The **Read Along** tile (`read_along` in `Tiles/menu.txt`) is the old
+"book and tape" set: tap a book on the shelf, the story plays and the pages
+turn themselves. A tap on the right of the page turns early, on the left turns
+back, in the middle pauses. Swipe in from the left edge to leave.
+
+Each book is one folder on the card:
+
+    ReadAlong/101 Dalmatians/
+        cover.jpg          the picture on the shelf (optional)
+        pages/01.jpg ...   the pages, square, 480 x 480, baseline JPEG
+        story.mp3          the recording (MP3, M4A, AAC, OGG, FLAC or WAV)
+        pages.txt          "page second" per line, e.g. "2 35.4": page 2
+                           starts 35.4 seconds into the recording
+
+Make one from a scanned book (a PDF) and its recording:
+
+    pip install pymupdf pillow
+    python3 sonix-player/tools/readalong_book.py --name "101 Dalmatians" \
+        --pdf 101dalmatians.pdf --first 3 --last 26 --cover 1 \
+        --audio story.mp3 --times pages.txt --out kits/Miles
+
+`--first`/`--last` are the PDF pages of story page 1 and the last story page
+(the PDF viewer's numbers; the Disney read-alongs have the cover on page 1 and
+the story on pages 3 to 26). Write `pages.txt` by playing the recording and
+noting the seconds at each bell, then the seconds where the words of a page
+with no bell begin (the left-hand pages of a spread). `readalong_chimes.py`
+lists bell candidates from a WAV of the recording
+(`ffmpeg -i story.mp3 -ac 1 -ar 22050 story.wav`) to save the listening.
+Without `pages.txt` the pages turn by hand only. Copy the `ReadAlong` folder
+onto the card.
+
+The recordings of the kids' books are their Yoto cards: the Yoto app (or the
+Yoto MCP's card content) gives each chapter's audio file. 101 Dalmatians is
+the 13-minute "Dalmations" track, with the bell demonstration at 10 s.
+
 ## Change the buttons later
 
 Open `Tiles/menu.txt` on the card in any text editor. One tile name per line:
-`music`, `audiobooks`, `books`, `flappy_bird`, `gearboy`, `streaming`,
-`wireless`, `more`, `dac`, `file_explorer`, `metronome`, `settings`.
+`music`, `audiobooks`, `books`, `read_along`, `flappy_bird`, `gearboy`,
+`streaming`, `wireless`, `more`, `dac`, `file_explorer`, `metronome`, `settings`.
 Restart the player. The word `full` alone restores the normal six tiles.
 
 Change a tile's picture: put `Tiles/<tile name>.png` (or `.jpg`) on the card.

@@ -147,6 +147,14 @@ This is everything Sonix Player can do today, on both the **R1** and the **R3 Pr
 - **Bookmarks** - double tap the top of a page. Up to 64 per book.
 - **Reading bar** at the bottom with chapter, page, progress, battery and clock, each one optional.
 
+## Read Along
+
+> A book is a folder in `ReadAlong`: `pages/01.jpg, 02.jpg...` (the pages, at most 480 pixels across), `story.mp3` (the recording), `pages.txt` (one line per page: the page number and the second of the recording it begins at) and an optional `cover.jpg`. `sonix-player/tools/readalong_book.py` makes one from a scanned PDF.
+
+- The "book and tape" sets for a child who does not read yet: the story plays and the pages turn themselves at the seconds in `pages.txt`.
+- A tap on the right of the page turns it early (the story jumps there too), on the left turns it back, in the middle pauses and resumes. Swipe from the left edge to leave; the story stops.
+- The next page is decoded while the story is still on this one, so the turn is instant; the shelf shows the covers.
+
 ## More
 
 - **File manager** - browse the card, create folders, rename, move, copy and delete. Pictures and text files open right there.
