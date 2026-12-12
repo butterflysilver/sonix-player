@@ -16,6 +16,10 @@ What lands in --out, to copy onto the root of the card:
   Screensaver/NN.jpg    each --slideshow photo, fitted to the panel portrait
                         and saved as a baseline JPEG, the only kind the
                         screensaver reads
+  Bootlogo/<name> Library.png
+                        with --card: a finished portrait picture (a Canva
+                        card saved as PNG, say) shown whole as a second boot
+                        logo to pick from
   Tiles/menu.txt        with --menu: the tiles of the main menu, fewer than
                         the usual six, e.g. --menu music,audiobooks,books,
                         flappy_bird (Settings is always added)
@@ -128,6 +132,21 @@ def boot_logo(photo, name, panel, out_path):
     img.save(out_path)
 
 
+def card_logo(card, panel, out_path):
+    """A finished portrait picture shown whole: the gap above and below it
+    takes the colour of the picture's own top and bottom edge."""
+    w, h = panel
+    img = ImageOps.exif_transpose(Image.open(card)).convert("RGB")
+    img = ImageOps.contain(img, (w, h), Image.LANCZOS)
+    top = img.getpixel((img.width // 2, 0))
+    bottom = img.getpixel((img.width // 2, img.height - 1))
+    out = Image.new("RGB", (w, h), top)
+    y = (h - img.height) // 2
+    ImageDraw.Draw(out).rectangle((0, y + img.height, w, h), fill=bottom)
+    out.paste(img, ((w - img.width) // 2, y))
+    out.save(out_path)
+
+
 def slideshow(paths, panel, out_dir):
     """Portrait, panel-sized, baseline JPEG: what the screensaver reads."""
     w, h = panel
@@ -156,6 +175,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--name", required=True)
     ap.add_argument("--photo", help="the owner's photo, for the tile and the boot logo")
+    ap.add_argument("--card", help="a finished portrait picture to offer as a second boot logo")
     ap.add_argument("--menu", help="main menu tiles, comma separated, written to Tiles/menu.txt")
     ap.add_argument("--slideshow", nargs="*", default=[], help="photos (or globs) for the screensaver")
     ap.add_argument("--out", required=True)
@@ -174,6 +194,8 @@ def main():
             f.write("\n".join(tags) + "\n")
     safe = "".join(c for c in args.name if c.isalnum() or c in " -_").strip() or "logo"
     boot_logo(args.photo, args.name, panel, os.path.join(args.out, "Bootlogo", f"{safe}.png"))
+    if args.card:
+        card_logo(args.card, panel, os.path.join(args.out, "Bootlogo", f"{safe} Library.png"))
 
     paths = []
     for pattern in args.slideshow:

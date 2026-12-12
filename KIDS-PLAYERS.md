@@ -14,6 +14,7 @@ microSD card, in three folders made by `sonix-player/tools/card_kit.py`:
 | `Tiles/menu.txt`         | Which tiles the main menu shows (fewer buttons)|
 | `Tiles/music.png`        | Their photo on the big Music tile              |
 | `Bootlogo/<Name>.png`    | "Hi <Name>!" start-up picture                  |
+| `Bootlogo/<Name> Library.png` | Their Momo's Library card as a start-up picture |
 | `Screensaver/NN.jpg`     | Family pictures slideshow                      |
 | `Music/`, `Audiobooks/`, `Ebook/`, `Games/GB` | Their music, stories, picture books, Game Boy games |
 
@@ -21,10 +22,15 @@ microSD card, in three folders made by `sonix-player/tools/card_kit.py`:
 
     pip install pillow
     python3 sonix-player/tools/card_kit.py --name Miles \
-        --photo miles.jpg --slideshow family/*.jpg \
+        --photo miles.jpg --card miles-card.png --slideshow family/*.jpg \
         --menu music,audiobooks,books,flappy_bird --out kits/Miles
 
-Leave `--photo` out and the boot logo shows the cat instead. Copy everything
+Leave `--photo` out and the boot logo shows the cat instead. `--card` takes a
+finished portrait picture, such as their Momo's Library card downloaded from
+Canva as a PNG (Share > Download > PNG, their page only), and adds it as a
+second boot logo to pick from. The kids' photos and cards used for the first
+kits are in the Drive folder "Grandkids Players (HiBy R1) - Christmas 2026",
+inside the kits zip under `source/`. Copy everything
 inside `kits/Miles/` onto the root of the card.
 
 ## Change the buttons later
