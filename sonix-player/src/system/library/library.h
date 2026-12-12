@@ -164,6 +164,11 @@ bool library_organize_check(void);
 // well: after the run, or on its own when the setting is off.
 bool library_card_returned(const char *root);
 
+// The same Detect changes run, asked for by hand: it goes ahead whether the
+// setting is on or off, and is told to the listener below in the same way.
+// False when the index is closed, a scan is running or nothing is indexed yet.
+bool library_check_now(const char *root);
+
 // Told about a Detect changes run: LOOKING as soon as it is asked for, on the
 // thread that asked; then, on the scan thread, ADDING with the number of new
 // files (`added`) and of changed ones (`updated`) when there are some and they
@@ -397,6 +402,10 @@ typedef enum {
 // them). A lossless file whose numbers are unknown answers NONE rather than a
 // guess: no badge is better than a wrong one.
 library_quality_t library_track_quality(const char *path, int *rate_out, int *bits_out);
+
+// The length of one indexed track in seconds, by path, as the scan stored it.
+// -1 when it is not indexed or the scan could not read it.
+long library_track_duration(const char *path);
 
 // --- Favourites ---
 //
