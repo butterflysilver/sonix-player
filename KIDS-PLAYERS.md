@@ -13,6 +13,7 @@ microSD card, in three folders made by `sonix-player/tools/card_kit.py`:
 |--------------------------|------------------------------------------------|
 | `Tiles/menu.txt`         | Which tiles the main menu shows (fewer buttons)|
 | `Tiles/music.png`        | Their photo on the big Music tile              |
+| `Tiles/audiobooks.png` and friends | An animal on each other tile (see "Animal tiles") |
 | `Bootlogo/<Name>.png`    | "Hi <Name>!" start-up picture                  |
 | `Bootlogo/<Name> Library.png` | Their Momo's Library card as a start-up picture |
 | `Screensaver/NN.jpg`     | Family pictures slideshow                      |
@@ -27,7 +28,7 @@ Tiles > Artwork. Without it the menu is plain icons on cards.
     pip install pillow
     python3 sonix-player/tools/card_kit.py --name Miles \
         --photo miles.jpg --card miles-card.png --slideshow family/*.jpg \
-        --menu music,audiobooks,books,flappy_bird --out kits/Miles
+        --menu music,audiobooks,books,flappy_bird --cute --out kits/Miles
 
 Leave `--photo` out and the boot logo shows the cat instead. `--card` takes a
 finished portrait picture, such as their Momo's Library card downloaded from
@@ -42,6 +43,27 @@ child, pick, Share > Google Drive into a folder; then on any computer with
 Python, `pip install pillow pillow-heif` and run `card_kit.py` again with
 `--slideshow` pointing at them, or just convert them to baseline JPEG,
 portrait, at most 480 x 800, named `01.jpg`, `02.jpg`... in `Screensaver/`.
+
+## Animal tiles
+
+Out of the box three of the kids' tiles show the same black cat, so a child
+who cannot read yet has to guess. `--cute` on `card_kit.py` (or
+`python3 sonix-player/tools/cute_tiles.py <folder>` on its own) draws one
+animal per tile, each on its own colour:
+
+| File on the card         | Tile        | Animal and colour              |
+|--------------------------|-------------|--------------------------------|
+| `Tiles/audiobooks.png`   | Audiobooks  | owl with headphones, teal      |
+| `Tiles/books.png`        | Books       | bunny behind a book, blue      |
+| `Tiles/read_along.png`   | Read Along  | bear with a picture book and the page-turn bell, pink |
+| `Tiles/flappy_bird.png`  | Flappy Bird | yellow chick among clouds, sky blue |
+| `Tiles/gearboy.png`      | Game Boy    | fox with a game player, green  |
+
+They are plain PNG files, 220 x 210. No firmware change: copy the five files
+into `Tiles/` on the card and restart the player. To go back to the cats,
+delete them. To use a drawing of the child's own instead, save it under the
+same file name. The drawings are ours (made by `cute_tiles.py` from plain
+shapes), so they can be changed freely: each animal is one short function.
 
 ## Read-along books
 

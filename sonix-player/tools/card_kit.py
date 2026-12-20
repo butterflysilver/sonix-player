@@ -20,6 +20,10 @@ What lands in --out, to copy onto the root of the card:
                         with --card: a finished portrait picture (a Canva
                         card saved as PNG, say) shown whole as a second boot
                         logo to pick from
+  Tiles/<tile>.png      with --cute: an animal on each of the other tiles, so
+                        a child tells them apart before reading (owl =
+                        audiobooks, bunny = books, bear = read along, chick =
+                        the flying game, fox = Game Boy games)
   Tiles/menu.txt        with --menu: the tiles of the main menu, fewer than
                         the usual six, e.g. --menu music,audiobooks,books,
                         flappy_bird (Settings is always added)
@@ -177,6 +181,8 @@ def main():
     ap.add_argument("--photo", help="the owner's photo, for the tile and the boot logo")
     ap.add_argument("--card", help="a finished portrait picture to offer as a second boot logo")
     ap.add_argument("--menu", help="main menu tiles, comma separated, written to Tiles/menu.txt")
+    ap.add_argument("--cute", action="store_true",
+                    help="an animal picture for each of the other tiles (owl, bunny, bear, chick, fox)")
     ap.add_argument("--slideshow", nargs="*", default=[], help="photos (or globs) for the screensaver")
     ap.add_argument("--out", required=True)
     ap.add_argument("--model", choices=sorted(PANELS), default="R1")
@@ -188,6 +194,9 @@ def main():
 
     if args.photo:
         music_tile(args.photo, os.path.join(args.out, "Tiles", "music.png"))
+    if args.cute:
+        import cute_tiles  # beside this file
+        cute_tiles.write_all(os.path.join(args.out, "Tiles"))
     if args.menu:
         tags = [t.strip() for t in args.menu.split(",") if t.strip()]
         with open(os.path.join(args.out, "Tiles", "menu.txt"), "w") as f:
